@@ -1,5 +1,5 @@
 const express = require('express'); //Bases
-// const morgan = require('morgan') //Morgan middleware
+const morgan = require('morgan') //Morgan middleware
 const favicon = require('serve-favicon') //Favicon middleware
 const bodyParser = require('body-parser') //Body Porser middleware
 const sequelize = require('./src/db/sequelize') //File
@@ -7,22 +7,17 @@ const sequelize = require('./src/db/sequelize') //File
 
 
 const app = express(); //Bases
-// const port = 3000; //Bases
-const port = process.env.PORT || 3000;  
+const port = 3000; //Bases
 
 
 //Utilisation des Middlewares
 app
 .use(favicon(__dirname + '/favicon.ico'))
-// .use(morgan('dev'))
+.use(morgan('dev'))
 .use(bodyParser.json())
 
 sequelize.initDb(); //Initialisation de la base de donnée
 
-
-app.get('/', (req, res) =>{
-  res.json('Hello HEROKU !!!')
-})
 //Importation des routes
 require('./src/routes/findallpokemon')(app);
 require('./src/routes/findpokemonbypk')(app);
